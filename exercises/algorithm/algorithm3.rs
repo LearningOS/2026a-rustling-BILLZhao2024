@@ -3,10 +3,28 @@
 	This problem requires you to implement a sorting algorithm
 	you can use bubble sorting, insertion sorting, heap sorting, etc.
 */
-// I AM NOT DONE
 
-fn sort<T>(array: &mut [T]){
+fn sort<T>(array: &mut [T])
+where T: Ord
+{
 	//TODO
+    let len = array.len();
+
+    let mut index = 0;
+
+    while index != len
+    {
+        let mut min_index = index;
+        for i in index..len
+        {
+            if array[i] < array[min_index]
+            {
+                min_index = i;
+            }
+        }
+        array.swap(index, min_index);
+        index += 1;
+    }
 }
 #[cfg(test)]
 mod tests {

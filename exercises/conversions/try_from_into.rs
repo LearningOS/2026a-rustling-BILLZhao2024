@@ -27,7 +27,6 @@ enum IntoColorError {
     IntConversion,
 }
 
-// I AM NOT DONE
 
 // Your task is to complete this implementation and return an Ok result of inner
 // type Color. You need to create an implementation for a tuple of three
@@ -41,6 +40,22 @@ enum IntoColorError {
 impl TryFrom<(i16, i16, i16)> for Color {
     type Error = IntoColorError;
     fn try_from(tuple: (i16, i16, i16)) -> Result<Self, Self::Error> {
+        if tuple.0 > 256 || tuple.0 < 0
+        {
+            return Err(Self::Error::IntConversion);
+        }
+
+        if tuple.1 > 256 || tuple.1 < 0
+        {
+            return Err(Self::Error::IntConversion);
+        }
+
+        if tuple.2 > 256 || tuple.2 < 0
+        {
+            return Err(Self::Error::IntConversion);
+        }
+
+        Ok(Color{red: tuple.0 as u8, green: tuple.1 as u8, blue: tuple.2 as u8})
     }
 }
 
@@ -48,6 +63,15 @@ impl TryFrom<(i16, i16, i16)> for Color {
 impl TryFrom<[i16; 3]> for Color {
     type Error = IntoColorError;
     fn try_from(arr: [i16; 3]) -> Result<Self, Self::Error> {
+        for m in arr
+        {
+            if m >256 || m < 0
+            {
+                return Err(Self::Error::IntConversion);
+            }
+        }
+
+        Ok(Color{red: arr[0] as u8, green: arr[1] as u8, blue: arr[2] as u8})
     }
 }
 
@@ -55,6 +79,21 @@ impl TryFrom<[i16; 3]> for Color {
 impl TryFrom<&[i16]> for Color {
     type Error = IntoColorError;
     fn try_from(slice: &[i16]) -> Result<Self, Self::Error> {
+        if slice.len() == 3
+        {
+            for &m in slice
+            {
+                if m >256 || m < 0
+                {
+                    return Err(Self::Error::IntConversion);
+                }
+            }
+
+            Ok(Color{red: slice[0] as u8, green: slice[1] as u8, blue: slice[2] as u8})
+        } else
+        {
+            return Err(Self::Error::BadLen);
+        }
     }
 }
 

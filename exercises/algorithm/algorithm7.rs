@@ -3,7 +3,6 @@
 	This question requires you to use a stack to achieve a bracket match
 */
 
-// I AM NOT DONE
 #[derive(Debug)]
 struct Stack<T> {
 	size: usize,
@@ -32,7 +31,12 @@ impl<T> Stack<T> {
 	}
 	fn pop(&mut self) -> Option<T> {
 		// TODO
-		None
+		if self.is_empty() == true {
+            return None;
+        } else {
+            self.size -= 1;
+            Some(self.data.remove(self.size))
+        }
 	}
 	fn peek(&self) -> Option<&T> {
 		if 0 == self.size {
@@ -102,7 +106,57 @@ impl<'a, T> Iterator for IterMut<'a, T> {
 fn bracket_match(bracket: &str) -> bool
 {
 	//TODO
-	true
+	let mut s = Stack::<char>::new();
+    for c in bracket.chars() {
+        match c {
+            '(' => {
+                s.push(c);
+            },
+            '[' => {
+                s.push(c);
+            },
+            '{' => {
+                s.push(c);
+            },
+            ')' => {
+                match s.pop() {
+                    None => return false,
+                    Some(c_poped) => {
+                        if c_poped != '(' {
+                            return false;
+                        }
+                    }
+                }
+            },
+            ']' => {
+                match s.pop() {
+                    None => return false,
+                    Some(c_poped) => {
+                        if c_poped != '[' {
+                            return false;
+                        }
+                    }
+                }
+            },
+            '}' => {
+                match s.pop() {
+                    None => return false,
+                    Some(c_poped) => {
+                        if c_poped != '{' {
+                            return false;
+                        }
+                    }
+                }
+            },
+            _ => {}
+        }
+    }
+    if s.is_empty() == true
+    {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 #[cfg(test)]

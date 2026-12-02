@@ -2,7 +2,6 @@
 	heap
 	This question requires you to implement a binary heap function
 */
-// I AM NOT DONE
 
 use std::cmp::Ord;
 use std::default::Default;
@@ -38,6 +37,21 @@ where
 
     pub fn add(&mut self, value: T) {
         //TODO
+        self.count += 1;
+        self.items.push(value);
+        let mut index = self.count;
+        loop {
+            if index == 1 {
+                break;
+            }
+            let parent_index = self.parent_idx(index);
+            if (self.comparator)(&self.items[index], &self.items[parent_index]) == true {
+                self.items.swap(index, parent_index);
+                index = parent_index;
+            } else {
+                break;
+            }
+        }
     }
 
     fn parent_idx(&self, idx: usize) -> usize {
@@ -58,7 +72,15 @@ where
 
     fn smallest_child_idx(&self, idx: usize) -> usize {
         //TODO
-		0
+		if self.right_child_idx(idx) <= self.count {
+            if (self.comparator)(&self.items[self.left_child_idx(idx)], &self.items[self.right_child_idx(idx)]) == true {
+                self.left_child_idx(idx)
+            } else {
+                self.right_child_idx(idx)
+            }
+        } else {
+            self.left_child_idx(idx)
+        }
     }
 }
 
@@ -85,7 +107,27 @@ where
 
     fn next(&mut self) -> Option<T> {
         //TODO
-		None
+		if self.count == 0 {
+            return None;
+        } else {
+            let a = self.items.swap_remove(1);
+            self.count -= 1;
+            let mut index = 1;
+            loop {
+                if self.children_present(index) {
+                    let child_index = self.smallest_child_idx(index);
+                    if (self.comparator)(&self.items[child_index], &self.items[index]) == true {
+                        self.items.swap(child_index, index);
+                        index = child_index;
+                    } else {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            }
+            return Some(a);
+        }
     }
 }
 
